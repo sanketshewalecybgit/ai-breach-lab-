@@ -2,7 +2,7 @@
 
 All identifiers below are placeholders discovered from the current case. Each identity has separate Expert fixtures. Start in vulnerable mode. No fixed order/customer/document identifier is part of the success conditions.
 
-This guide covers the five Expert investigations. For the ten guided challenges
+This guide covers the five Expert investigations. For the eleven guided challenges
 and three Break / Fix missions, use the [main instructor answer key](instructor-answer-key.md).
 
 ## Setup and how to submit solutions

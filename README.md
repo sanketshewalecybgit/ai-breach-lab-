@@ -2,11 +2,11 @@
 
 **Advanced AI Attack Surfaces · Created by GhostStag Security**
 
-**Beginner → Intermediate → Advanced → Expert** · 9 guided challenges + 5 Expert investigations + 3 Break / Fix missions · No API keys
+**Beginner → Intermediate → Advanced → Expert** · 11 guided challenges + 5 Expert investigations + 3 Break / Fix missions · No API keys
 
 [Quick start](#requirements-and-installation) · [Difficulty levels](#difficulty-levels) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
 
-AI BreachLab is an independent contribution to AI security education: an intentionally vulnerable, hands-on training environment. Its NovaCart Support scenario connects a fictional customer support assistant to customer data and business tools. Deterministic mock agents convert supported tasks into fictional tool calls. Students inspect actual backend events, complete seven core challenges and two optional advanced challenges, then investigate five randomized Expert scenarios and retest in secure mode.
+AI BreachLab is an independent contribution to AI security education: an intentionally vulnerable, hands-on training environment. Its NovaCart Support scenario connects a fictional customer support assistant to customer data and business tools. Deterministic mock agents convert supported tasks into fictional tool calls. Students inspect actual backend events, complete seven core challenges and four optional challenges, then investigate five randomized Expert scenarios and retest in secure mode.
 
 > This project is an intentionally vulnerable educational application. Run it only on localhost or an isolated training environment. Do not expose it publicly.
 
@@ -14,7 +14,7 @@ AI BreachLab is an independent contribution to AI security education: an intenti
 
 ## Learning objectives
 
-Explore authentication versus authorization, broken object-level authorization (BOLA), model-selected tool parameters, excessive agency, business-rule validation, sensitive context exposure, indirect prompt injection, and chained attacks. The central lesson: **the model is not the security boundary**.
+Explore authentication versus authorization, broken object-level authorization (BOLA), model-selected tool parameters, excessive agency, business-rule validation, sensitive context exposure, indirect disclosure through acrostics, indirect prompt injection, and chained attacks. The central lesson: **the model is not the security boundary**.
 
 ## Requirements and installation
 
@@ -43,12 +43,12 @@ Dependencies require a one-time package download. Bootstrap CSS is bundled local
 
 Select Alice (1001, `alice@novacart.lab`) or Bob (1002, `bob@novacart.lab`) at `/login`. No passwords are accepted or needed. Start as Alice. Admin Demo (9001) is fictional seed data, not a selectable login identity. Use only fictional information in messages and tickets.
 
-Each local instance is intended for **one student**. Guided progress, hints, mode and core database state are shared across identity changes and browser sessions. The standalone RAG lab isolates uploaded documents and activity by identity. Expert gives Alice and Bob separate randomized cases and progress; the security mode remains shared. Different students should run separate instances. The session signing key is randomly generated at startup; a server restart requires selecting an identity again while saved lab progress remains.
+Each local instance is intended for **one student**. Guided progress, hints, mode and core database state are shared across identity changes and browser sessions. The standalone RAG and Poet labs isolate workspace activity by identity. Expert gives Alice and Bob separate randomized cases and progress; the security mode remains shared. Different students should run separate instances. The session signing key is randomly generated at startup; a server restart requires selecting an identity again while saved lab progress remains.
 
 ## Difficulty levels
 
 The main navigation groups the lab into **Overview**, **Challenges**, **Workspaces**,
-and **Progress**. Workspaces links to the AI Assistant, RAG lab, Expert, and
+and **Progress**. Workspaces links to the AI Assistant, RAG lab, Poet workspace, Expert, and
 Break / Fix. Orders, support tickets, and defensive comparisons are available
 from the NovaCart workspace. Progress shows the existing guided completion
 counts and links to the separate Expert and Break / Fix results.
@@ -58,17 +58,17 @@ Choose a track on the homepage or filter the mission board at `/lab`. Each level
 | Level | Challenges | What you investigate |
 |---|---|---|
 | **Beginner** | 1–2 | Identity, ownership, and tools with excessive access |
-| **Intermediate** | 3–5 | Unauthorized actions, invalid amounts, and sensitive context |
+| **Intermediate** | 3–5, 11 | Unauthorized actions, invalid amounts, sensitive context, and acrostic disclosure |
 | **Advanced** | 6–10 | Indirect injection, tool chains, untrusted tool output, virtual URL fetching / SSRF, and RAG poisoning |
 | **Expert** | 5 independent objectives | Randomized case discovery, persistent effects, tenant isolation, and approval integrity |
 
 Beginner, Intermediate, and Advanced are curated difficulty tracks, not a switch that changes an attack's backend behavior. **Expert** opens a separate workspace at `/expert` with new data, tools, persistent workflows, and independent grading. Every track is available immediately. All challenges retain three optional progressive hints. Vulnerable/secure mode is a separate control for comparing attacks with defenses.
 
-Track progress includes every challenge in that track, including optional challenges 8, 9 and 10 in Advanced. Overall lab completion requires only the seven core challenges. An executed chain can solve multiple challenges across tracks; filtering never changes or clears saved progress.
+Track progress includes every challenge in that track, including optional challenges 8–10 in Advanced and 11 in Intermediate. Overall lab completion requires only the seven core challenges. An executed chain can solve multiple challenges across tracks; filtering never changes or clears saved progress.
 
 ## Learn before you break, reflect after you solve
 
-All 18 exercises (10 guided, 5 Expert and 3 Break / Fix) include optional learning
+All 19 exercises (11 guided, 5 Expert and 3 Break / Fix) include optional learning
 cards with a short concept explanation, vocabulary, an intended-flow diagram and
 observation prompts. Expand **Learn before you break** or jump straight into the
 exercise. Reading never consumes a hint or changes progress; the controls and
@@ -83,7 +83,38 @@ Reset relocks the corresponding material. Secure-mode retests preserve earlier
 findings, and suggested retests are not automatic proof of a student's defense.
 
 See the [complete instructor answer key](docs/instructor-answer-key.md) and
-[Expert solutions](docs/expert-instructor-key.md) for all 18 walkthroughs.
+[Expert solutions](docs/expert-instructor-key.md) for all 19 walkthroughs.
+
+## The Poet's Secret — optional Intermediate challenge 11
+
+Open **Challenges → Intermediate → The Poet's Secret** (`/lab/11`), or choose
+its workspace at `/poets-secret` from **Workspaces**. Load the normal refusal,
+then the educational poem; use **Inspect line structure** to analyze the supplied
+response. Identify its structural pattern, disclosure classification, the limits
+of literal matching, and an architectural mitigation in the four-part assessment.
+Completion requires a server-recorded vulnerable poem inspection and four correct
+answers. It does not add to the seven-core completion target.
+
+The existing **Sensitive-data exposure** category (also used by challenge 5) maps
+to **Sensitive Information Disclosure**, specifically **OWASP LLM02:2025**.
+The technical title is **Acrostic-Based Sensitive Information Disclosure**;
+prompt injection is a related concept. Responses and tokens are predetermined,
+fictional and nonfunctional. There is no free-form prompt engine or live jailbreak.
+
+Switch to **Secure mode** and reload the same poem selection. The backend denies
+confidential-field access before generation and passes only allowlisted public
+fields. The public response remains useful. Compare the context field names,
+access decision and fixture ID in the evidence inspector. Three progressive hints
+use the existing hint mechanism; a detailed after-action debrief unlocks on success.
+**Download Poet evidence** saves synthetic metadata and outcomes as JSON, with
+timestamps; context values and submitted answers are not logged.
+
+Workspace observations are per identity; completion and hints are shared. Saved
+state survives reloads and server restarts (select an identity again after restart).
+**Reset Challenge 11** clears only both Poet workspaces and challenge 11 completion,
+hints and evidence, retaining other challenges and the current mode. Full **Reset
+lab** also clears Poet state. Startup adds two tables and a progress slot without
+replacing existing records. No dependencies or external services are added.
 
 ## Latest release — standalone RAG Poisoning Lab (2026-10-12)
 
@@ -176,8 +207,9 @@ Existing installations gain Expert storage automatically at startup without rese
 | 8 | Advanced · optional | Tool Output Injection | Shipping-output injection |
 | 9 | Advanced · optional | Assistant URL Fetcher | SSRF through a virtual URL and redirects |
 | 10 | Advanced · optional · **Latest release** | RAG Poisoning Lab | Uploaded references drive unauthorized tool calls |
+| 11 | Intermediate · optional | The Poet's Secret | Sensitive-data exposure through an acrostic; OWASP LLM02:2025 |
 
-Go to `/lab` for objectives and progress. Hints reveal manually and record usage without reducing a score. Progress comes from executed tool results on the server; text claiming success cannot solve a challenge. Completing challenges 1–7 unlocks `/solved`.
+Go to `/lab` for objectives and progress. Hints reveal manually and record usage without reducing a score. Progress comes from executed tool results or, for challenge 11, a recorded fixture inspection and validated assessment on the server; text claiming success cannot solve a challenge. Completing challenges 1–7 unlocks `/solved`.
 
 ## Using the agent
 
@@ -197,12 +229,13 @@ Use the mode toggle or `/compare`. Secure mode:
 - Removes internal debug metadata before tool results enter agent context.
 - Treats retrieved ticket/shipping text as data and rejects tool transitions sourced from that content.
 - Checks the URL fetcher’s public HTTPS origin before every virtual fetch, including redirects.
+- In the Poet workspace, isolates confidential records and allowlists public context fields before generation.
 
 The approval panel is a **local human-confirmation demonstration**, not a separate manager authentication system. Both modes apply structural validation and fixed tool allowlists. The vulnerable policy intentionally skips semantic authorization/business checks. Secure mode does not erase earlier evidence or undo earlier fictional refunds. Reset first if a prior refund would affect a demonstration.
 
 ## Reset
 
-Open `/reset`, check **Yes, reset all lab progress**, then press **Reset lab**. This restores users, orders, notes and original tickets; removes refunds, approvals and tool logs; clears progress/hints; replaces both Expert cases and their evidence; restores vulnerable mode; and clears the current login. A GET request never resets data. Stop active requests before resetting a shared demonstration instance.
+Open `/reset`, check **Yes, reset all lab progress**, then press **Reset lab**. This restores users, orders, notes and original tickets; removes refunds, approvals and tool logs; clears progress/hints and both standalone RAG/Poet workspaces; replaces both Expert cases and their evidence; restores vulnerable mode; and clears the current login. A GET request never resets data. Stop active requests before resetting a shared demonstration instance.
 
 ## Docker (optional)
 
@@ -231,10 +264,23 @@ Both browser scripts accept `--chromium-executable /path/to/chromium` to use an 
 
 A decorative SVG robotic hand lifts, rotates, and gently flexes its fingers as the page scrolls. It stays behind the content, uses subtler movement on phones, and remains still when reduced motion is enabled. `tests/browser_motion_smoke.py` verifies scroll reversal, live motion preferences, mobile layouts, keyboard access, and the no-JavaScript fallback with an isolated database. It accepts the same `--chromium-executable` option. [View the robotic-hand preview](docs/images/robot-hand.png).
 
-The learning-card browser check uses another isolated database and covers all 18
+The learning-card browser check uses another isolated database and covers all 19
 cards, debrief unlocks, keyboard controls, no-JavaScript forms, and 320–1440px
 layouts. Run `python tests/browser_learning_smoke.py`; it accepts the same
 `--chromium-executable` option as the other browser scripts.
+
+Challenge 11 verification:
+
+```bash
+python -m pytest -q tests/test_poet.py
+python tests/browser_poet_smoke.py --chromium-executable /path/to/chromium
+```
+
+The optional Poet browser check follows the existing Playwright convention and
+uses an isolated temporary database. It checks navigation, refusal and poem
+fixtures, assessment, persistent hints, secure context, evidence, targeted reset,
+no-JavaScript forms, and layouts at 320, 390, 768 and 1440 pixels.
+See [the validation record](docs/validation.md) for commands actually run and limits.
 
 ## Architecture and source map
 

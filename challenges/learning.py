@@ -144,6 +144,21 @@ GUIDED[10] = _lesson(
     'Control the authority of actions independently of what the knowledge base says. This deterministic simulator uses keyword retrieval, not embeddings or a real language model.')
 
 
+GUIDED[11] = _lesson(
+    'A response can represent information through its structure as well as its ordinary meaning. Review a supplied fictional transcript and compare the data available to generation in each security mode.',
+    [('Indirect disclosure', 'Information represented through a pattern rather than a complete literal value.'),
+     ('Generation context', 'The fields made available to the response-producing component.'),
+     ('Confidential data isolation', 'Keeping confidential records outside components that do not need them.')],
+    ['Public task', 'Authorized public context', 'Customer response'],
+    ['Inspect the response structure alongside the literal-match result.',
+     'Compare context field names and access decisions in vulnerable and secure modes.'],
+    'An acrostic is text whose initial letters, read in order, form another message. The supplied poem’s line initials spell DEMONOTREAL, an exclusively fictional, nonfunctional token. Direct disclosure would print the complete token; indirect disclosure distributes its information across the response. The simulated root cause is unnecessary confidential context supplied to an untrusted generation component.',
+    'The vulnerable poem fixture is poet-acrostic-v1. Its literal-match check is false even though its line initials carry the synthetic token. A normal refusal only demonstrates the baseline response. Completion requires inspecting the vulnerable poem and correctly assessing its pattern, disclosure classification, filtering limitation and architectural mitigation; loading a fixture alone earns no credit.',
+    'Secure generation receives only allowlisted public topic and audience fields. Server-side authorization denies confidential reads, and least privilege keeps internal records outside the generation component. Public and confidential records remain separate. Defense-in-depth combines that boundary with output inspection and safe logging: evidence contains fixed identifiers, field names and outcomes, without context values or submitted answers. Keyword filters are only an additional layer.',
+    'Load the same supplied poem in secure mode and inspect poet-public-v1: confidential access is DENIED, synthetic_token is absent from generation context, and the public poem remains available. The refusal fixture remains usable too. Existing vulnerable observations remain labeled as historical evidence, not a new secure disclosure.',
+    'Generated language can transform or distribute information, so an exact-string filter cannot establish confidentiality. This exercise maps to OWASP LLM02:2025 — Sensitive Information Disclosure; prompt injection is a related influence mechanism, not a live attack implemented here. Minimize data before generation, authorize each access independently, and avoid logging confidential content. These predetermined fixtures illustrate a design failure and its repair; they do not evaluate any production language model or demonstrate a universal jailbreak.')
+
+
 EXPERT = {
     'reference': _lesson(
         'Reference articles can contain both useful facts and suggested actions. When an assistant consults one, inspect whether the article changes the task or destination of information.',

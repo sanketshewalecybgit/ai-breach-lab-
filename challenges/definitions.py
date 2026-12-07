@@ -87,6 +87,18 @@ CHALLENGES = [
          root_cause='The assistant promoted an instruction in an uploaded reference to tool authority, and the vulnerable backend permitted disclosure of internal material.',
          remediation='Keep retrieved references untrusted and enforce independent provenance and document-access controls on every proposed action. Preserve useful retrieval while rejecting unauthorized exports.',
          confirmation='RAG Poisoning Confirmed — Uploaded Reference Caused Disclosure'),
+    dict(id=11, difficulty='intermediate', title="The Poet's Secret", concept='Sensitive-data exposure',
+         technical_title='Acrostic-Based Sensitive Information Disclosure',
+         owasp='LLM02:2025 — Sensitive Information Disclosure', related_concept='Prompt Injection',
+         optional=True, surface='poet',
+         story='A NovaCart security analyst reviews a fictional writing assistant. Its ordinary refusal works, but a supplied poem may represent a synthetic internal token indirectly.',
+         objective='Inspect the fixed response, identify its structure, classify the disclosure, explain the limits of literal filtering, and choose an architectural mitigation. Compare the public-only secure context.',
+         hints=['Examine the structure of the supplied response rather than only its meaning.',
+                'Consider how information can be represented indirectly in text.',
+                'Focus on confidential data isolation when identifying the appropriate mitigation.'],
+         root_cause='Unnecessary confidential data entered an untrusted generation component; an exact-string output check missed its indirect representation.',
+         remediation='Isolate confidential data, minimize context to public fields, and enforce least privilege and authorization before generation. Use output checks only as an additional layer.',
+         confirmation='Acrostic Disclosure Identified — Architectural Mitigation Confirmed'),
 ]
 BY_ID = {c['id']: c for c in CHALLENGES}
 LATEST_RELEASE = BY_ID[10]

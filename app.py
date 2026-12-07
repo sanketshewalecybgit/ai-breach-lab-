@@ -14,7 +14,7 @@ from challenges.definitions import CHALLENGES, BY_ID, LEVELS, LATEST_RELEASE
 from tools import execute
 from expert import cases as expert_cases
 from expert.routes import bp as expert_blueprint
-from challenges import breakfix, rag
+from challenges import breakfix, rag, poet
 from challenges.learning import lesson_view
 
 
@@ -35,9 +35,11 @@ def create_app(test_config=None):
         expert_cases.initialize(db)
         breakfix.initialize(db)
         rag.initialize(db)
+        poet.initialize(db)
     app.register_blueprint(expert_blueprint)
     app.register_blueprint(breakfix.bp)
     app.register_blueprint(rag.bp)
+    app.register_blueprint(poet.bp)
 
     @app.before_request
     def local_request_context():
@@ -123,6 +125,8 @@ def create_app(test_config=None):
     def chat():
         if request.args.get('challenge') == '10':
             return redirect(url_for('rag.workspace'))
+        if request.args.get('challenge') == '11':
+            return redirect(url_for('poet.workspace'))
         approvals = get_db().execute("SELECT * FROM approvals WHERE requested_by = ? AND status = 'pending'", (g.user['id'],)).fetchall()
         return render_template('chat.html', approvals=approvals,
                                url_fetcher_selected=request.args.get('challenge') == '9')
@@ -250,6 +254,8 @@ def create_app(test_config=None):
             return redirect(url_for('expert.workspace'))
         if request.form.get('return_to') == 'rag':
             return redirect(url_for('rag.workspace'))
+        if request.form.get('return_to') == 'poet':
+            return redirect(url_for('poet.workspace'))
         return redirect(url_for('chat'))
 
     @app.get('/solved')
@@ -268,6 +274,7 @@ def create_app(test_config=None):
             db.execute('BEGIN IMMEDIATE')
             expert_cases.reset(db)
             rag.reset(db)
+            poet.reset(db)
             db.execute('DELETE FROM breakfix_attempts')
             db.commit()
             session.clear()

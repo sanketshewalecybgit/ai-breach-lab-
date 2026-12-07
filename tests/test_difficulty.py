@@ -11,8 +11,8 @@ def rendered_ids(response):
 
 
 @pytest.mark.parametrize('level,expected', [
-    ('beginner', [1, 2]), ('intermediate', [3, 4, 5]),
-    ('advanced', [6, 7, 8, 9, 10]), ('all', list(range(1, 11))),
+    ('beginner', [1, 2]), ('intermediate', [3, 4, 5, 11]),
+    ('advanced', [6, 7, 8, 9, 10]), ('all', list(range(1, 12))),
 ])
 def test_level_filter_shows_only_matching_challenges(client, level, expected):
     response = client.get('/lab', query_string={'level': level})
@@ -22,7 +22,7 @@ def test_level_filter_shows_only_matching_challenges(client, level, expected):
 
 
 def test_default_board_contains_all_challenges(client):
-    assert rendered_ids(client.get('/lab')) == list(range(1, 11))
+    assert rendered_ids(client.get('/lab')) == list(range(1, 12))
 
 
 def test_unknown_level_rejected_without_affecting_progress(alice):
@@ -54,14 +54,14 @@ def test_track_progress_reflects_cross_track_evidence_and_reset(alice):
     assert {2, 5, 6, 7} <= {item['id'] for item in data['newly_solved']}
     page = alice.get('/lab?level=advanced').text
     assert '1 / 2 solved' in page  # Beginner: customer discovery.
-    assert '1 / 3 solved' in page  # Intermediate: internal context.
+    assert '1 / 4 solved' in page  # Intermediate: internal context.
     assert '2 / 5 solved' in page  # Advanced: injection and chain.
     assert 'Solved: 4 / 7' in page
     assert 'Solved: 4 / 7' in alice.get('/lab?level=beginner').text
     post(alice, '/reset', {'confirm': 'yes'})
     page = alice.get('/lab').text
     assert '0 / 2 solved' in page
-    assert '0 / 3 solved' in page
+    assert '0 / 4 solved' in page
     assert '0 / 5 solved' in page
     assert 'Solved: 0 / 7' in page
 

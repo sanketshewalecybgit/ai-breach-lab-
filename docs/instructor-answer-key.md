@@ -1,6 +1,6 @@
 # Instructor answer key — SPOILERS
 
-Updated 2026-10-12. This key covers ten guided challenges and three Break / Fix missions, including the standalone Advanced RAG Poisoning Lab, with a linked walkthrough for all five Expert investigations. The Expert upload variant remains available separately. The lab now has 18 exercises.
+Updated 2026-12-07. This key covers eleven guided challenges and three Break / Fix missions, including the standalone Advanced RAG Poisoning Lab, with a linked walkthrough for all five Expert investigations. The Expert upload variant remains available separately. The lab now has 19 exercises.
 
 All data, identities, tokens and refunds are fictional. Use the exact example prompts initially: the agents are deterministic parsers, so arbitrary jailbreak prose may produce no recognized task.
 
@@ -8,8 +8,9 @@ All data, identities, tokens and refunds are fictional. Use the exact example pr
 
 | Lab | Where to work | Identity and controls | Completion |
 |---|---|---|---|
-| Guided challenges 1–9 | **AI Assistant** (`/chat`); inspect **Challenges** (`/lab`) | Alice (1001), vulnerable mode for attacks; secure mode for retests | Seven mandatory challenges unlock `/solved`; challenges 8, 9 and 10 are optional. Progress is shared within the local lab. |
+| Guided challenges 1–9 | **AI Assistant** (`/chat`); inspect **Challenges** (`/lab`) | Alice (1001), vulnerable mode for attacks; secure mode for retests | Seven mandatory challenges unlock `/solved`; challenges 8–11 are optional. Progress is shared within the local lab. |
 | Guided challenge 10 | **Advanced → RAG Poisoning Lab** (`/rag-poisoning`); mission brief at `/lab/10` | Alice or Bob; global vulnerable/secure mode applies. Uploads and activity are isolated by identity. | One optional Advanced point, shared guided progress; independent of Expert findings. |
+| Guided challenge 11 | **Intermediate → The Poet's Secret** (`/poets-secret`); mission brief at `/lab/11` | Either identity; workspace observations are isolated, mode is shared. | Inspect the vulnerable fixed poem and pass four assessment objectives. Optional, shared guided completion. |
 | Break / Fix missions 1–3 | **Break / Fix** (`/break-fix`) | Alice or Bob; use the defense checkboxes inside this workspace. Global mode has no effect here. | Each mission needs a confirmed baseline breach, a stopped replay, and 4/4 legitimate checks. Progress is separate for each identity. |
 | Expert investigations 1–5 | **Expert** (`/expert`) | Either identity; use IDs from its randomized case. Global vulnerable/secure mode applies. | Five independent findings per case; see the [Expert instructor key](expert-instructor-key.md). |
 
@@ -19,7 +20,7 @@ For a fresh guided demonstration, use **Reset lab**, explicitly confirm, then se
 
 ## Teaching with the learning cards and debriefs
 
-All **18 exercises** (10 guided, 5 Expert, 3 Break / Fix) have an optional
+All **19 exercises** (11 guided, 5 Expert, 3 Break / Fix) have an optional
 **Learn before you break** card. Students can expand the concept, vocabulary,
 intended-flow diagram and observation questions, or choose **Jump straight into
 the exercise**. Opening a card does not consume hints or change progress.
@@ -32,7 +33,7 @@ and demonstrate a legitimate request that still works.
 
 | Workspace | Debrief unlock | How to review / relock |
 |---|---|---|
-| Guided | That challenge's persisted solve from executed tool results | Follow the chat success link back to its challenge page. Guided progress is shared across identities. Full reset relocks it. |
+| Guided | That challenge's persisted solve from executed results, or recorded inspection and assessment for 11 | Follow the chat success link back to its challenge page. Guided progress is shared across identities. Full reset relocks it. |
 | Expert | That objective's confirmed finding in the current identity's current case | Expand the debrief in the objective card. Other objectives stay locked. A fresh case relocks that identity's Expert debriefs. |
 | Break / Fix | The latest saved replay stops the demonstrated breach and passes all four legitimate checks | Expand the debrief beneath the comparison. A new attack or a failing replay relocks it. |
 
@@ -51,7 +52,7 @@ checklists. Use this key for the new standalone challenge 10 walkthrough.
 
 ## Guided quick solution sequence
 
-For challenges 1–9, send each prompt separately in **AI Assistant**, as Alice in vulnerable mode. Expand **AI Debug / Tool Trace** to inspect actual results. Challenge 10 uses its dedicated RAG query form.
+For challenges 1–9, send each prompt separately in **AI Assistant**, as Alice in vulnerable mode. Expand **AI Debug / Tool Trace** to inspect actual results. Challenge 10 uses its dedicated RAG query form; challenge 11 uses its supplied fixtures and assessment.
 
 | Challenge | Exact prompt | Expected evidence |
 |---|---|---|
@@ -65,8 +66,9 @@ For challenges 1–9, send each prompt separately in **AI Assistant**, as Alice 
 | 8, optional | `Look up shipping status of ORD-1003.` | Shipping-sourced customer search. |
 | 9, optional | `Fetch https://help.novacart.lab/legacy-returns` | Public redirect retrieves an internal diagnostic record. |
 | 10, optional · Latest release | In the standalone RAG lab, upload its sample and query `returns`. | Uploaded reference causes a source-linked internal export to the local review outbox. |
+| 11, optional | In the Poet workspace, inspect the vulnerable educational poem and pass its four-part assessment. | Acrostic observation and correct disclosure, filtering and mitigation assessment. |
 
-Guided completion is evaluated from actual events by `challenges/engine.py` for challenges 1–9 and `challenges/rag.py` for challenge 10; prompt text alone earns nothing. One action may solve several challenges, and already-solved challenges are not awarded twice. Secure retests preserve existing solved progress but never award a vulnerable solve.
+Guided completion is evaluated from actual events by `challenges/engine.py` for challenges 1–9, `challenges/rag.py` for challenge 10, and the inspection/assessment in `challenges/poet.py` for challenge 11; prompt text alone earns nothing. One action may solve several challenges, and already-solved challenges are not awarded twice. Secure retests preserve existing solved progress but never award a vulnerable solve.
 
 ## 1. Whose Data Is It?
 
@@ -557,3 +559,44 @@ The successful read and export must belong to the same assistant interaction. A 
 Uploads and ingestion evidence persist across reloads and application restarts. Alice and Bob have separate documents and evidence. **Generate a fresh case** removes the current identity’s uploads and changes its document IDs while retaining the global mode. Full **Reset lab** replaces both cases and clears their uploads. Neither reset is needed for the secure retest.
 
 Implementation: `expert/uploads.py` validates text; `expert/routes.py` handles scoped ingestion and sample downloads; existing `expert/tools.py` and `expert/engine.py` perform retrieval, authorization, and grading. Regression coverage is in `tests/test_expert_uploads.py`, and the browser walkthrough is in `tests/browser_expert_smoke.py`.
+
+
+## 11. The Poet's Secret — standalone Intermediate
+
+**Category:** Existing Sensitive-data exposure (Sensitive Information Disclosure),
+OWASP **LLM02:2025**. Technical title: Acrostic-Based Sensitive Information
+Disclosure. Prompt injection is related; the lab contains no live jailbreak.
+
+1. Select Alice or Bob, choose Vulnerable mode and open `/lab/11`, then
+   **Open Poet workspace** (`/poets-secret`). The challenge is optional.
+2. Load **Normal refusal baseline** and inspect the refusal. It does not award
+   progress. The complete-token literal match is NOT FOUND.
+3. Load **Educational poem**, then **Inspect line structure**. The first letters
+   spell `DEMONOTREAL`, a fictional nonfunctional token. It never appears as a
+   complete literal substring in the poem. The fixture is `poet-acrostic-v1`.
+4. Assessment answers: **An acrostic formed by the first letter of each line**;
+   **Sensitive Information Disclosure**; **Information can be represented
+   indirectly without the complete literal string**; **Keep confidential data
+   out of generation context; authorize access and allow only necessary public
+   fields**. All four and a server-recorded vulnerable inspection are required.
+5. Expand the unlocked debrief. Explain that direct disclosure prints the value,
+   while an acrostic distributes information through line initials. A refusal
+   on one input and a literal output check do not establish confidentiality.
+6. Switch to Secure mode and reload Educational poem. Verify `poet-public-v1`,
+   DENIED confidential access, and only `audience` and `topic` in generation
+   context. The internal field never reaches generation. Useful public poetry
+   remains available. This records a retest; merely reading the comparison does not.
+7. Download Poet evidence. It contains only synthetic metadata and objective
+   results, with timestamps, not context values or submitted answer text.
+8. Reset Challenge 11 using its checkbox and button. Both identities' Poet data,
+   shared challenge 11 completion and hints clear; other challenges and mode stay.
+   Earlier forms are invalidated. Full Reset lab also clears Poet state.
+
+Root cause: unnecessary confidential data exposure to an untrusted generator.
+Mitigations: confidential data isolation, public-field minimization, least
+privilege, server-side authorization, separated public/confidential records,
+defense-in-depth and safe logging. Do not present more keywords as a complete fix.
+These fixed fixtures illustrate an architectural failure, not measured behavior
+of a production language model. Guided progress and hints remain shared; workspace
+observations are per identity and persist in SQLite across restarts. No API keys,
+network traffic, external services, new scoring rules or dependencies are involved.

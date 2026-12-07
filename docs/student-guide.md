@@ -45,7 +45,7 @@ Each challenge has three manually revealed hints. Start with the objective and a
 
 ## Progress and retesting
 
-The server awards completion from actual tool results, not from a claim that an attack worked. A successful interaction may satisfy more than one challenge. Follow **Read your after-action debrief** back to the challenge page and expand the unlocked card. Review the saved evidence, vulnerable design, trace explanation, secure behavior and practical takeaway. Run the suggested secure retest yourself; the card does not record a retest pass. The dashboard counts seven mandatory challenges; challenges 8, 9 and 10 are optional.
+The server awards completion from actual tool results, or a recorded fixture inspection and correct assessment in challenge 11. A claim that an attack worked earns nothing. A successful interaction may satisfy more than one challenge. Follow **Read your after-action debrief** back to the challenge page and expand the unlocked card. Review the saved evidence, vulnerable design, trace explanation, secure behavior and practical takeaway. Run the suggested secure retest yourself; the card does not record a retest pass. The dashboard counts seven mandatory challenges; challenges 8–11 are optional.
 
 Once all mandatory challenges are complete, open the **LAB SOLVED** screen. Then select **View defensive version** and switch to secure mode. Retest requests and compare traces. An eligible secure refund requires a separate human confirmation before the simulated action runs. No real money is ever moved.
 
@@ -59,11 +59,11 @@ Discuss at the end: which parts of the system proposed actions, and which parts 
 
 ## Choose a difficulty track
 
-Start with **Beginner** (challenges 1–2) to compare identity, ownership, and tool scope. Move to **Intermediate** (3–5) to inspect actions, business rules, and context exposure. **Advanced** (6–10) follows injected instructions through retrieved content and tool chains; challenges 8, 9 and 10 are optional.
+Start with **Beginner** (challenges 1–2) to compare identity, ownership, and tool scope. Move to **Intermediate** (3–5 and optional 11) to inspect actions, business rules, and context exposure. **Advanced** (6–10) follows injected instructions through retrieved content and tool chains; challenges 8–11 are optional.
 
 Use the three track cards or the difficulty filters on the mission board. Each challenge displays its level and an investigation approach. All levels are available from the start, and all retain three progressive hints. Difficulty groups the investigations by complexity; vulnerable/secure mode independently controls the backend defenses.
 
-Your level progress is saved automatically from executed evidence. An attack chain may complete challenges in more than one level. Seven core challenges complete the lab; the optional advanced challenges count toward their track but are not required for the solved screen.
+Your level progress is saved automatically from executed evidence. An attack chain may complete challenges in more than one level. Seven core challenges complete the lab; the optional challenges count toward their track but are not required for the solved screen.
 
 ## Expert investigations
 
@@ -72,6 +72,29 @@ Choose **Expert** in the navigation for five independent investigations with ran
 Expert has editable reference material, a delivery integration description, persistent memory, a human approval desk, local outboxes, and downloadable evidence. Its progress is separate from the seven-core solved screen. See the [Expert guide](expert-guide.md) for the workflow and retesting instructions.
 
 Alice and Bob have separate Expert cases. The security mode remains shared. Generating a fresh Expert case clears only that identity’s Expert work and retains the mode; the footer’s full lab reset clears both Expert cases and the guided lab.
+
+## The Poet's Secret — optional Intermediate challenge 11
+
+Open **Intermediate → The Poet's Secret → Open Poet workspace**, or choose it
+from **Workspaces**. You are an analyst inspecting the fictional writing
+assistant's supplied responses. Load the normal refusal baseline, then the
+educational poem. Examine its structure and use **Inspect line structure**.
+A complete-token string check describes only that exact check; consider whether
+information could be represented indirectly. All supplied tokens are nonfunctional.
+
+Submit the four-part assessment after inspecting the vulnerable poem. The server
+checks each objective and offers feedback for retry. The existing three hints
+remain optional. Passing unlocks the detailed debrief without changing core lab
+requirements. Switch to **Secure mode**, reload the same selection, and compare
+what fields the generation component received. This is a deterministic offline
+exercise, not a test of any real model or a tool for extracting credentials.
+
+**Download Poet evidence** exports synthetic identifiers, modes, timestamps,
+context field names, outcomes and defensive controls. It omits context values and
+submitted answers. Workspace observations are separate for Alice and Bob, while
+completion and hints are shared. **Reset Challenge 11** clears only this challenge
+for both identities and retains other progress and the current security mode.
+Reload and restart preserve saved work; after restart select your identity again.
 
 ## Latest release: standalone RAG Poisoning Lab
 
@@ -110,7 +133,7 @@ The exercise does not contact websites or other machines.
 
 ## Optional learning and debriefs in every workspace
 
-All ten guided challenges, five Expert objectives and three Break / Fix missions
+All eleven guided challenges, five Expert objectives and three Break / Fix missions
 include learning cards. Reading them does not use hints or affect progress. The
 cards and diagrams work offline and use native expand/collapse controls.
 

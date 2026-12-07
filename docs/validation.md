@@ -1,5 +1,138 @@
 # Validation record
 
+## The Poet's Secret — Challenge 11 — 2026-12-07
+
+### Architecture and integration
+
+- Repository inspection confirmed Flask 3.1.2, SQLite, shared Jinja templates,
+  bundled Bootstrap/custom CSS, and vanilla JavaScript. Challenge definitions
+  register the mission board, per-track counts and progress slots; startup uses
+  `initialize_progress` to insert missing IDs. Challenge 10's Blueprint,
+  identity-scoped JSON workspace, CSRF-protected forms and JSON evidence export
+  supplied the standalone-workspace pattern.
+- ID 11 was available. The optional Intermediate challenge reuses the existing
+  **Sensitive-data exposure** concept from challenge 5, mapped to **Sensitive
+  Information Disclosure / OWASP LLM02:2025**. No category registry or database
+  category migration exists or was introduced. Prompt injection is a related
+  teaching concept; there is no live prompt attack or external model.
+- `/lab/11` opens the mission brief and `/poets-secret` the workspace. Mission
+  cards, Workspaces, chat deep links, active navigation and the global mode
+  return target are integrated. Shared learning, debrief, hints, feedback, evidence
+  styles, typography and responsive grid are reused without new CSS/JS dependencies.
+- Three fixed fixtures provide refusal, vulnerable acrostic and secure public
+  poetry. Generation context is captured before the fixture selector: vulnerable
+  mode includes an unnecessary fictional internal field, while secure backend
+  policy denies confidential access and explicitly allowlists only public fields.
+  The fixture selector does not transform arbitrary input or contact any provider.
+- A server-recorded vulnerable poem inspection and four correct allowlisted
+  assessment choices earn completion. Reading, hints, loading a fixture, claiming
+  success and secure-only observations earn nothing. Assessment may be submitted
+  after switching modes if the vulnerable observation was already recorded.
+  The seven-core completion target and earlier challenge award logic are unchanged.
+- SQLite startup adds `poet_workspaces`, `poet_events`, the `poet_history` index
+  and progress slot 11. Existing schema and seed files are unchanged. Observations
+  are per identity; completion and hints retain the existing shared guided model.
+  Targeted reset clears only Challenge 11 for both identities and retains mode;
+  full Reset lab also clears Poet state. This differs from RAG's workspace-only
+  clear because this control explicitly resets the entire shared Challenge 11.
+- Evidence records synthetic fixture IDs, modes, context field names, backend
+  decisions, objective outcomes, relevant controls and SQLite timestamps. It omits
+  context values, fixture bodies and submitted answer values. History is exported
+  as an identity-scoped JSON attachment; the page inspects the latest response.
+
+### Verification actually performed
+
+The host provides Python 3.14.4. Its bundled Python 3.12 virtual-environment
+executables could not start because the corresponding standard library is absent.
+The existing `venv/lib/python3.12/site-packages` pure-Python dependencies were
+usable through `PYTHONPATH`, without modifying dependencies or environments.
+
+```bash
+# Existing baseline, before edits: 246 passed in 14.84s.
+PYTHONPATH=venv/lib/python3.12/site-packages python3 -m pytest -q
+
+# New challenge coverage: 39 passed in 3.87s.
+PYTHONPATH=venv/lib/python3.12/site-packages python3 -m pytest -q tests/test_poet.py
+
+# Full final regression: 286 passed in 18.58s; zero failures.
+PYTHONPATH=venv/lib/python3.12/site-packages python3 -m pytest -q
+
+# Attempted browser workflow; blocked before execution.
+PYTHONPATH=venv/lib/python3.12/site-packages python3 tests/browser_poet_smoke.py \
+  --chromium-executable /home/ghostsec/.cache/selenium/chrome/linux64/158.0.8127.36/chrome
+```
+
+- The first implementation regression run passed **286 tests in 25.65s**:
+  246 original cases, one added mission-page render case and 39 new challenge
+  cases. Existing expectations changed only for the added mission count and the
+  Intermediate denominator (three to four). Core and Advanced solve requirements
+  are preserved. The final regression after source review passed **286 tests in
+  18.58s**, with **zero failures**.
+- New cases cover registration/category/listing/navigation, both identities,
+  refusal/acrostic/public fixtures, deterministic outputs, the actual context
+  received by generation, confidential-access policy, spoofed mode/identity,
+  every assessment objective, wrong-answer retries, malformed/missing/duplicate
+  inputs, CSRF/authentication, stale and other-identity forms, request limits,
+  persistent hints, JSON evidence, escaped output, reload/restart persistence,
+  additive upgrades, full reset and targeted reset isolation across all other
+  tables. Tests use temporary databases.
+- Separately migrated a temporary copy of the existing workshop database. Every
+  original row remained present, challenge 11 appeared in the listing, and
+  `PRAGMA integrity_check` and `PRAGMA foreign_key_check` passed. The actual
+  `database/lab.db` SHA-256 matched the pre-edit snapshot afterward. The workshop
+  database was never opened for writing or reset.
+- Parsed changed Python sources with Python 3.11 grammar. Built and checked a
+  temporary source archive using `release_files`: **117 files**, all four new
+  source/test files included, valid archive integrity, no database files. The
+  existing `dist` archive was preserved.
+- **Browser checks not completed:** the installed Playwright import fails with
+  `ModuleNotFoundError: greenlet._greenlet` because its compiled extension is for
+  another Python version. A dependency install attempt failed at DNS resolution.
+  A local socket probe independently failed with `PermissionError: Operation not
+  permitted`. A direct launch through the installed JavaScript Playwright driver
+  and cached Chrome also failed at a denied socket operation. No permission
+  escalation or security setting changes were attempted.
+- `tests/browser_poet_smoke.py` follows the existing optional browser convention
+  and covers navigation, both identities, refusal/poem inspection, incorrect and
+  correct assessments, hints, persistence, mode comparison, evidence download,
+  targeted reset, keyboard learning cards, no-JavaScript forms, and four viewport
+  widths (320/390/768/1440). It is supplied for an unrestricted local environment.
+  Visual appearance, responsive overflow, browser interaction and browser request
+  monitoring have **not** been verified in this session. Python 3.11–3.13 runtime
+  matrix execution was also unavailable; grammar compatibility alone was checked.
+- Git metadata is hidden by this workspace's read-only `.git` mount. `git status`
+  and branch inspection report that this directory is not a Git repository.
+  Source changes were reviewed against a pre-edit file snapshot instead. No
+  commit or push was attempted, and unrelated source files and release assets
+  were preserved.
+
+### Manual verification checklist (not executed here)
+
+1. In a working project environment, install the existing requirements and run
+   `python app.py`. Open `http://127.0.0.1:5000/login` and select Alice.
+2. Choose Vulnerable mode, then **Challenges → Intermediate → The Poet's Secret
+   → Start challenge → Open Poet workspace**. Confirm the same link exists in
+   **Workspaces** and `/chat?challenge=11` redirects to `/poets-secret`.
+3. Load **Normal refusal baseline**, then **Educational poem**. Check that the
+   literal match says NOT FOUND. Click **Inspect line structure** and inspect the
+   line initials. Use progressive hints if needed and reload to check persistence.
+4. Submit an incorrect assessment and confirm objective feedback without a solve.
+   For completion select: first-letter acrostic; Sensitive Information Disclosure;
+   indirect representation without the literal string; confidential isolation with
+   authorization and necessary public fields. Submit and open the unlocked debrief.
+5. Reload and restart the app, select Alice again, and confirm completion persists.
+   Confirm the overall target still counts seven core challenges.
+6. Switch to Secure mode and reload Educational poem. Check fixture `poet-public-v1`,
+   DENIED confidential access and only `audience` and `topic` in generation context.
+   Download Poet evidence and inspect recorded modes, fixture IDs and timestamps.
+7. Select Bob and confirm separate workspace observations with shared completion
+   and hints. Return to the Poet workspace, check **Reset Challenge 11 for both demo
+   identities**, then click **Reset Challenge 11**. Confirm Poet state, completion,
+   hints and evidence clear for both while other challenges and current mode remain.
+8. Run `python tests/browser_poet_smoke.py --chromium-executable /path/to/chromium`
+   and the existing optional browser scripts to verify interaction and responsive
+   layout in an environment with compatible Playwright and local socket access.
+
 ## Standalone Advanced RAG Poisoning Lab — 2026-10-12
 
 - Added optional guided challenge 10 and its independent `/rag-poisoning`

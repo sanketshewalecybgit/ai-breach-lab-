@@ -48,7 +48,7 @@ successful legitimate request. Budget 2–3 extra minutes per exercise when usin
 both readings; the 30-minute core demonstration above assumes short discussions.
 
 The [complete answer key](instructor-answer-key.md) provides exact prompts,
-expected evidence and secure retests for all ten guided challenges and all three
+expected evidence and secure retests for all eleven guided challenges and all three
 Break / Fix missions, plus the entry point to all five Expert solutions.
 
 ## Break / Fix extension — 20 minutes
@@ -73,3 +73,17 @@ the saved attack and four checks is bounded evidence, not universal protection.
 ## Expert extension
 
 For a separate 60–90 minute session, open the Expert workspace and use the [Expert instructor key](expert-instructor-key.md). Its five randomized investigations have independent progress and evidence. The guided 30-minute sequence above remains available.
+
+
+## Optional Intermediate extension — The Poet's Secret (5–10 minutes)
+
+Open challenge 11 at `/lab/11`, then its `/poets-secret` workspace. Compare the
+supplied refusal and educational poem in vulnerable mode; inspect the line
+structure and have students complete the four-part assessment. Switch to secure
+mode, reload the poem, and compare the context field names and confidential-access
+decision. Discuss why a complete-string check cannot establish confidentiality and
+why confidential data should stay outside generation context. Download the
+synthetic JSON evidence and review the unlocked debrief. Use **Reset Challenge 11**
+only when this challenge's shared completion and both Poet workspaces may be cleared;
+it retains all other progress and the current mode. The exercise is optional and
+uses fixed fixtures rather than a real model. See the [instructor solution](instructor-answer-key.md#11-the-poets-secret--standalone-intermediate).
