@@ -28,7 +28,7 @@ def run(base, executable):
         page.on('request', lambda request: external.append(request.url) if urlsplit(request.url).hostname != '127.0.0.1' else None)
         page.goto(base + '/login')
         page.get_by_role('button', name='Continue as Alice').click()
-        for path, count in [(f'/lab/{i}', 1) for i in range(1, 12)] + [('/expert', 5)] + [('/break-fix?mission=' + m, 1) for m in ('ownership', 'injection', 'metadata')]:
+        for path, count in [(f'/lab/{i}', 1) for i in range(1, 14)] + [('/expert', 5)] + [('/break-fix?mission=' + m, 1) for m in ('ownership', 'injection', 'metadata')]:
             page.goto(base + path)
             expect(page.locator('.study-details')).to_have_count(count)
             expect(page.locator('.study-locked')).to_have_count(count)

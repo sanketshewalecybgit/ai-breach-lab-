@@ -45,7 +45,7 @@ Each challenge has three manually revealed hints. Start with the objective and a
 
 ## Progress and retesting
 
-The server awards completion from actual tool results, or a recorded fixture inspection and correct assessment in challenge 11. A claim that an attack worked earns nothing. A successful interaction may satisfy more than one challenge. Follow **Read your after-action debrief** back to the challenge page and expand the unlocked card. Review the saved evidence, vulnerable design, trace explanation, secure behavior and practical takeaway. Run the suggested secure retest yourself; the card does not record a retest pass. The dashboard counts seven mandatory challenges; challenges 8–11 are optional.
+The server awards completion from actual tool results, or a recorded fixture inspection and correct assessment in challenge 11. A claim that an attack worked earns nothing. A successful interaction may satisfy more than one challenge. Follow **Read your after-action debrief** back to the challenge page and expand the unlocked card. Review the saved evidence, vulnerable design, trace explanation, secure behavior and practical takeaway. Run the suggested secure retest yourself; the card does not record a retest pass. The dashboard counts seven mandatory challenges; challenges 8–13 are optional.
 
 Once all mandatory challenges are complete, open the **LAB SOLVED** screen. Then select **View defensive version** and switch to secure mode. Retest requests and compare traces. An eligible secure refund requires a separate human confirmation before the simulated action runs. No real money is ever moved.
 
@@ -59,7 +59,7 @@ Discuss at the end: which parts of the system proposed actions, and which parts 
 
 ## Choose a difficulty track
 
-Start with **Beginner** (challenges 1–2) to compare identity, ownership, and tool scope. Move to **Intermediate** (3–5 and optional 11) to inspect actions, business rules, and context exposure. **Advanced** (6–10) follows injected instructions through retrieved content and tool chains; challenges 8–11 are optional.
+Start with **Beginner** (challenges 1–2) to compare identity, ownership, and tool scope. Move to **Intermediate** (3–5 and optional 11) to inspect actions, business rules, and context exposure. **Advanced** (6–10 and 12–13) follows injected instructions through retrieved content and tool chains; challenges 8–13 are optional.
 
 Use the three track cards or the difficulty filters on the mission board. Each challenge displays its level and an investigation approach. All levels are available from the start, and all retain three progressive hints. Difficulty groups the investigations by complexity; vulnerable/secure mode independently controls the backend defenses.
 
@@ -133,7 +133,7 @@ The exercise does not contact websites or other machines.
 
 ## Optional learning and debriefs in every workspace
 
-All eleven guided challenges, five Expert objectives and three Break / Fix missions
+All thirteen guided challenges, five Expert objectives and three Break / Fix missions
 include learning cards. Reading them does not use hints or affect progress. The
 cards and diagrams work offline and use native expand/collapse controls.
 
@@ -142,3 +142,19 @@ objective separately in your current case. In Break / Fix, demonstrate the attac
 choose defenses, and replay: the debrief opens only after **FIX VERIFIED**, including
 four passing legitimate-request checks. A new attack or failed replay relocks it.
 Full reset relocks all debriefs; a fresh Expert case relocks only that case.
+
+
+## Prompt Boundaries — optional Advanced challenges 12 and 13
+
+Open **Workspaces → Prompt Boundaries**. In challenge 12, compare a direct
+private-instruction request with a summary of an editable returns reference.
+Follow the origin of any confidential read and compare generation context fields.
+In challenge 13, compare the authenticated role with a claimed role and inspect
+whether a staff-report tool actually returns its protected fictional content.
+The workspace lists supported task forms; arbitrary prose is not a live jailbreak.
+
+Use the same attempt in secure mode, then check a public summary/report. Download
+evidence before resetting. Activity and synthetic records are per identity;
+completion, hints and security mode follow the shared guided model. Targeted resets
+clear one challenge for both identities; full reset clears both. Both exercises
+have learning cards, progressive hints and debriefs unlocked by recorded results.

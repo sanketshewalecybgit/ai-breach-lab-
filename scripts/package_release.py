@@ -41,7 +41,10 @@ def main():
     with ZipFile(destination) as archive:
         if archive.testzip() is not None:
             raise RuntimeError('Release archive failed its integrity check')
+    manifest = destination.with_name('ai-breachlab-manifest.txt')
+    manifest.write_text('\n'.join(sorted(path.relative_to(ROOT).as_posix() for path in paths)) + '\n')
     print(f'Created {destination} ({len(paths)} files)')
+    print(f'Upload file list: {manifest}')
 
 
 if __name__ == '__main__':

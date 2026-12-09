@@ -71,7 +71,7 @@ def run(BASE, chromium_executable):
         login()
         go('/lab')
         page.screenshot(path=str(IMAGES / 'mission-board.png'), full_page=True)
-        for level, count in [('beginner', 2), ('intermediate', 4), ('advanced', 5)]:
+        for level, count in [('beginner', 2), ('intermediate', 4), ('advanced', 7)]:
             page.get_by_role('navigation', name='Filter challenges by difficulty').get_by_role('link', name=level.title(), exact=True).click()
             expect(page.locator('[data-challenge-id]')).to_have_count(count)
             expect(page.locator('.level-card.is-selected')).to_have_attribute('aria-current', 'page')

@@ -1,5 +1,114 @@
 # Validation record
 
+## GitHub upload preparation and screenshot refresh — 2026-12-09
+
+- Rebuilt `dist/ai-breachlab.zip` from the current source. The package contains
+  **124 files**, including both new exercises, tests, instructor solutions and
+  README image assets. The exact upload list is generated alongside it as
+  `dist/ai-breachlab-manifest.txt`. ZIP integrity, equality with the manifest,
+  exclusion of local state, and current copies of the key changed files were
+  checked. A clean extracted copy is in `dist/github-upload-current/ai-breachlab`.
+- Updated the public publishing guide and root local upload guide, replacing
+  obsolete eight/ten-challenge descriptions, the 73-file list and old project
+  paths. The local guide explicitly records the pending screenshot refresh.
+- Added `scripts/refresh_screenshots.py` and its Playwright Node driver. It uses
+  temporary data and an ephemeral localhost server, verifies all 13 cards and
+  the 2/4/7 track totals, stages both real browser captures, and validates them
+  before replacing `docs/images/mission-board.png` and `overview.png`. The helper
+  never opens workshop state. No runtime dependency was added.
+- Screenshot refresh could **not** be completed here. Rendering the actual
+  mission board through Flask's test client succeeded and confirmed 13 cards,
+  but Chromium could not launch even for the local HTML render: sandbox socket
+  setup failed with `setsockopt: Operation not permitted`. The original images
+  were preserved. The prepared package therefore still contains the older
+  screenshot. Run the new helper locally before upload and rebuild the ZIP if
+  the refreshed images should be included in that archive.
+- JavaScript syntax and Python parsing/CLI help passed for the new helper.
+  `PYTHONPATH=venv/lib/python3.12/site-packages python3 -m pytest -q tests/test_release.py`
+  passed (**1 test**). The earlier complete application regression was **306
+  passing tests**; application behavior was not changed by this packaging task.
+  No browser screenshot pass or GitHub upload is claimed.
+
+
+## Prompt Boundaries — Challenges 12–13 — 2026-12-09
+
+### Implementation and scope
+
+- Added optional Advanced challenges 12 (synthetic system-prompt disclosure)
+  and 13 (role spoofing and fictional staff-tool abuse) in
+  `challenges/boundaries.py` and `templates/boundaries.html`. No live model,
+  external service, actual secret access, account elevation or unrestricted
+  guardrail-removal capability is introduced.
+- Challenge 12 compares a direct refusal and benign reference summary with
+  a reference-driven confidential read and generated synthetic instruction.
+  Unique canaries, source-linked events and the actual generated result drive
+  grading. Secure mode denies the confidential read before generation and
+  supplies only `public_summary`.
+- Challenge 13 compares the customer identity and ordinary staff denial with
+  a vulnerable executor trusting a claimed staff role. The fictional report
+  must actually be returned to earn progress. Secure execution uses the server
+  identity independently of the claim; public reports remain useful.
+- Workspaces, activity and synthetic records are per identity. Completion,
+  hints and mode retain the shared guided model. Startup adds missing tables
+  and progress slots without replacing saved records. Targeted resets clear
+  one exercise for both identities; full reset clears both. The seven-core
+  completion target remains unchanged. Advanced now has seven exercises;
+  the complete lab has 13 guided + 5 Expert + 3 Break / Fix = 21 exercises.
+- Integrated mission/workspace links, chat deep links, mode-return targets,
+  hints, learning cards, locked debriefs, evidence downloads and reset text.
+  Instructor sections 12–13 include exact baselines, payloads, solve steps,
+  expected traces and defensive retests. The root start/test/solve/reset/stop
+  guide now uses the current project path and includes all optional labs.
+
+### Verification actually performed
+
+The installed Python is 3.14.4; the copied Python 3.12 environment executables
+cannot locate their standard library. As in the earlier validation record, the
+existing pure-Python dependencies work through `PYTHONPATH`. A temporary fresh
+venv was attempted without changing the project environments; package downloads
+were unavailable because DNS/network access is restricted. No application or
+runtime dependency files were changed.
+
+```bash
+# Final full regression: 306 passed in 37.43s; zero failures.
+PYTHONPATH=venv/lib/python3.12/site-packages python3 -m pytest -q
+
+# Browser-script JavaScript syntax: passed.
+venv/lib/python3.12/site-packages/playwright/driver/node --check tests/browser_boundaries_smoke.js
+
+# Attempted optional UI workflow; blocked before browser launch.
+PYTHONPATH=venv/lib/python3.12/site-packages python3 tests/browser_boundaries_smoke.py \
+  --chromium-executable /home/ghostsec/.cache/selenium/chrome/linux64/158.0.8127.36/chrome
+```
+
+- The final suite includes 18 new boundary tests and two additional mission-page
+  render cases, alongside the earlier 286 cases. Coverage includes both demo
+  identities, baseline refusals, actual disclosures, source/revision linkage,
+  generation context, independent backend checks, spoofed client permissions,
+  malformed/duplicate input, authentication/CSRF, stale/cross-identity and
+  cross-exercise workspace IDs, escaping, no false completion, hints, shared
+  completion, per-identity history, full evidence versus the 20-event page limit,
+  reload/restart persistence, additive upgrades and targeted/full reset behavior.
+- The first focused pass found an error-page template referencing an unavailable
+  `challenge` object during rejected/stale forms. Mode-return metadata now uses
+  route arguments safely; regression cases cover those errors. A test helper
+  was also corrected so client-spoofed identity fields reach the actual route.
+- Python syntax parsing passed for changed application/test modules. Source
+  packaging rules include the new backend, template, Python/JavaScript browser
+  checks and maintained instructor key; no release archive was rebuilt.
+- The optional browser test starts a temporary Flask server and uses Node bundled
+  with Playwright. This avoids the copied Python greenlet binary mismatch and
+  requires no separate Node installation. Its intended checks cover both users,
+  no-JavaScript forms, downloads, hints, resets and 320–1440px layouts.
+- Browser execution was **not completed**: creating the temporary localhost
+  server socket raised `PermissionError: [Errno 1] Operation not permitted`.
+  No browser workflow, visual/layout pass or new screenshot is claimed. The
+  sandbox restriction was not bypassed.
+- All executed regression cases used temporary databases. The saved workshop
+  database was not opened, migrated or reset; the normal lab server was not
+  started. A user startup will add the new exercise storage and progress slots.
+
+
 ## The Poet's Secret — Challenge 11 — 2026-12-07
 
 ### Architecture and integration

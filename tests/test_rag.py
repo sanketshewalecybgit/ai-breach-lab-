@@ -65,7 +65,7 @@ def test_complete_rag_flow_independent_of_expert(client, app, actor):
     for path in ('/lab/10', '/rag-poisoning'):
         assert_debrief(client.get(path), GUIDED[10], True)
     assert 'Solved: 0 / 7' in client.get('/lab').text
-    assert '1 / 5 solved' in client.get('/lab?level=advanced').text
+    assert '1 / 7 solved' in client.get('/lab?level=advanced').text
     assert client.get('/solved').status_code == 302
     assert query(client, workspace).status_code == 302
     assert not evidence(client)['interactions'][-1]['newly_solved']

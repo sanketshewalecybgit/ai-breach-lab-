@@ -60,7 +60,7 @@ def unrelated_rows(app):
 
 def test_registration_category_listing_navigation_and_optional_target(alice, app):
     challenge = BY_ID[11]
-    assert len(CHALLENGES) == len(BY_ID) == 11
+    assert len(CHALLENGES) == len(BY_ID) == 13
     assert challenge['concept'] == BY_ID[5]['concept'] == 'Sensitive-data exposure'
     assert challenge['difficulty'] == 'intermediate' and challenge['optional']
     assert challenge['owasp'] == 'LLM02:2025 — Sensitive Information Disclosure'

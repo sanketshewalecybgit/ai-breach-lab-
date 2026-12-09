@@ -48,7 +48,7 @@ successful legitimate request. Budget 2–3 extra minutes per exercise when usin
 both readings; the 30-minute core demonstration above assumes short discussions.
 
 The [complete answer key](instructor-answer-key.md) provides exact prompts,
-expected evidence and secure retests for all eleven guided challenges and all three
+expected evidence and secure retests for all thirteen guided challenges and all three
 Break / Fix missions, plus the entry point to all five Expert solutions.
 
 ## Break / Fix extension — 20 minutes
