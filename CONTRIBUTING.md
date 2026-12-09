@@ -36,6 +36,21 @@ Keep intentional weaknesses in the vulnerable teaching policy. Preserve independ
 
 Expert scenarios live in `expert/`, separately from guided challenge IDs and difficulty filters. Use randomized coherent fixtures and grade relationships and persisted effects rather than specific seed IDs. Preserve provenance across interactions, keep passive reference browsing scoped, and test vulnerable impact, independent secure enforcement, and legitimate task completion. See [Expert implementation notes](docs/expert-instructor-key.md#implementation-and-grading-boundaries).
 
+The URL-fetching exercise lives in `tools/url_tools.py` and guided challenge 9.
+Its URLs are in-memory fixtures. Preserve the absence of network and filesystem
+I/O, the shared fixture boundary in both modes, and secure destination checks
+before each read or redirect. Add new progress slots through `initialize_progress`
+so upgrading never resets a workshop. The guided browser script covers its trace
+and release labels; `tests/test_url_fetcher.py` covers containment and migration.
+
+Standalone RAG challenge 10 lives in `challenges/rag.py` and uses
+`tools/text_uploads.py` for bounded text ingestion shared with Expert. Preserve
+its separate identity-scoped storage, shared guided completion, source-linked
+export grading, secure backend enforcement and additive startup migration.
+`tests/test_rag.py` verifies these boundaries. Run
+`python tests/browser_rag_smoke.py --chromium-executable /path/to/chromium`
+for the isolated upload/query/retest, no-JavaScript and responsive browser flow.
+
 ## Review and security
 
 Break / Fix exercises live in `challenges/breakfix.py`. Each replay must use the

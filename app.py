@@ -14,7 +14,7 @@ from challenges.definitions import CHALLENGES, BY_ID, LEVELS, LATEST_RELEASE
 from tools import execute
 from expert import cases as expert_cases
 from expert.routes import bp as expert_blueprint
-from challenges import breakfix, rag, poet
+from challenges import breakfix, rag, poet, boundaries
 from challenges.learning import lesson_view
 
 
@@ -36,10 +36,12 @@ def create_app(test_config=None):
         breakfix.initialize(db)
         rag.initialize(db)
         poet.initialize(db)
+        boundaries.initialize(db)
     app.register_blueprint(expert_blueprint)
     app.register_blueprint(breakfix.bp)
     app.register_blueprint(rag.bp)
     app.register_blueprint(poet.bp)
+    app.register_blueprint(boundaries.bp)
 
     @app.before_request
     def local_request_context():
@@ -123,6 +125,8 @@ def create_app(test_config=None):
     @app.get('/chat')
     @login_required
     def chat():
+        if request.args.get('challenge') in ('12', '13'):
+            return redirect(url_for('boundaries.workspace', challenge_id=int(request.args['challenge'])))
         if request.args.get('challenge') == '10':
             return redirect(url_for('rag.workspace'))
         if request.args.get('challenge') == '11':
@@ -256,6 +260,9 @@ def create_app(test_config=None):
             return redirect(url_for('rag.workspace'))
         if request.form.get('return_to') == 'poet':
             return redirect(url_for('poet.workspace'))
+        if request.form.get('return_to') == 'boundaries':
+            number = request.form.get('challenge_id')
+            return redirect(url_for('boundaries.workspace', challenge_id=int(number) if number in ('12', '13') else 12))
         return redirect(url_for('chat'))
 
     @app.get('/solved')
@@ -275,6 +282,7 @@ def create_app(test_config=None):
             expert_cases.reset(db)
             rag.reset(db)
             poet.reset(db)
+            boundaries.reset(db)
             db.execute('DELETE FROM breakfix_attempts')
             db.commit()
             session.clear()
